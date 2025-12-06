@@ -1,190 +1,84 @@
-# Tourist Safety App 🛡️
+# SAMRIDDHI Mobile App 📱
+### *Empowering Communities Through Digital Inclusion*
 
-A comprehensive React Native mobile application designed to enhance tourist safety through digital identity verification, real-time location monitoring, emergency response capabilities, and AI-powered assistance.
+**SAMRIDDHI (System for Automated Monitoring, Relief, and Integrated Disbursement for Human Dignity)** is a citizen-centric mobile application designed to facilitate the Direct Benefit Transfer (DBT) process for victims under the SC/ST (Prevention of Atrocities) Act. This app serves as the primary interface for beneficiaries to track their FIRs, manage their Digital Victim IDs, and receive automated relief payments without bureaucratic hurdles.
 
-## Features
+---
 
-- **Digital Identity & QR Code System**: Secure QR code generation for tourist verification
-- **Emergency Response**: Panic button with instant emergency contact alerts
-- **Location Monitoring**: Real-time safety zone detection and geo-fencing
-- **AI-Powered Assistance**: Multilingual chatbot for local information and emergency guidance
-- **Privacy & Data Protection**: GDPR-compliant privacy controls and data management
-- **Accessibility**: Full accessibility support with high contrast mode and voice-over
-- **Offline Capabilities**: Essential safety features work without internet connection
+## 🚀 Key Features
 
-## Tech Stack
+*   **🔐 Digital Victim ID:** Secure, blockchain-backed identity generation linked to Aadhaar for instant verification.
+*   **📄 Automated Claim Trigger:** Automatically detects FIR registration and initiates the relief claim process (no manual application needed).
+*   **📍 Real-Time Status Tracking:** Live tracking of the application from "FIR Registered" to "Payment Disbursed" with push notifications.
+*   **📂 Secure Document Vault:** Upload and store necessary documents (Caste Certificate, FIR copy) securely using IPFS.
+*   **🗣️ Multilingual Support:** Powered by **Bhashini**, supporting 12+ regional languages to ensure accessibility for all communities.
+*   **🆘 Panic & Grievance Module:** One-touch access to emergency support and a dedicated channel to raise grievances if timelines are breached.
 
-- **Frontend**: React Native 0.81.4 with Expo SDK 54
-- **Backend**: Firebase (Auth, Firestore, Cloud Functions, Cloud Messaging)
-- **Navigation**: React Navigation 7
-- **State Management**: React Context API with useReducer
-- **Security**: Expo Crypto, Expo Secure Store
-- **Location**: Expo Location with geo-fencing
-- **Notifications**: Expo Notifications
-- **QR Codes**: React Native QR Code SVG
+---
 
-## Project Structure
+## 🛠️ Tech Stack
 
-```
-src/
-├── components/           # Reusable UI components
-│   ├── common/          # Generic components (Button, Card, etc.)
-│   ├── safety/          # Safety-related components
-│   ├── identity/        # QR code and profile components
-│   └── chat/            # Chatbot components
-├── screens/             # Screen components
-│   ├── auth/            # Authentication screens
-│   ├── main/            # Main app screens
-│   └── settings/        # Settings screens
-├── services/            # Business logic and API services
-│   ├── firebase/        # Firebase service integrations
-│   ├── security/        # Security and encryption services
-│   ├── location/        # Location and geo-fencing services
-│   └── ai/              # AI chatbot and translation services
-├── context/             # React Context providers
-├── navigation/          # Navigation configuration
-└── utils/               # Utility functions and constants
-```
+*   **Framework:** Flutter (Dart) for cross-platform (iOS & Android) support.
+*   **State Management:** Provider / Riverpod.
+*   **Authentication:** Aadhaar e-KYC / OTP-based Auth.
+*   **Backend Integration:** GraphQL / REST APIs connecting to the Samriddhi Core Node.
+*   **Storage:** Secure Encrypted Local Storage (Hive) & IPFS for documents.
+*   **Language AI:** Bhashini API integration for real-time translation.
 
-## Getting Started
+---
+
+## ⚙️ Installation & Setup
 
 ### Prerequisites
+*   Flutter SDK (v3.0+)
+*   Android Studio / Xcode
+*   Git
 
-- Node.js 18+
-- npm or yarn
-- Expo CLI
-- iOS Simulator (for iOS development)
-- Android Studio (for Android development)
+### Steps
 
-### Installation
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/your-org/samriddhi-mobile.git
+    cd samriddhi-mobile
+    ```
 
-1. Clone the repository
-   ```bash
-   git clone <repository-url>
-   cd SIH-25002-app
-   ```
+2.  **Install Dependencies**
+    ```bash
+    flutter pub get
+    ```
 
-2. Install dependencies
-   ```bash
-   npm install
-   ```
+3.  **Configure Environment**
+    Create a `.env` file in the root directory:
+    ```env
+    API_BASE_URL=https://api.samriddhi.gov.in
+    BHASHINI_API_KEY=your_translation_key
+    AADHAAR_SANDBOX_KEY=your_sandbox_key
+    ```
 
-3. Set up environment variables
-   ```bash
-   cp env/.env.example env/.env
-   # Edit env/.env with your Firebase configuration
-   ```
+4.  **Run the App**
+    ```bash
+    # For Android
+    flutter run -d android
 
-4. Start the development server
-   ```bash
-   npm start
-   ```
+    # For iOS
+    flutter run -d ios
+    ```
 
-### Environment Configuration
+---
 
-Create a `.env` file in the `env/` directory with the following variables:
+## 📱 User Flow
 
-```env
-EXPO_PUBLIC_FIREBASE_API_KEY=your_api_key
-EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
-EXPO_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
-EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-EXPO_PUBLIC_FIREBASE_APP_ID=your_app_id
-```
+1.  **Login:** User logs in via Mobile Number linked to Aadhaar.
+2.  **Dashboard:** View active cases, "Digital ID" card, and pending actions.
+3.  **Case Details:** Click on a case to see the timeline (e.g., "FIR Uploaded: Sept 22", "Verification: Complete").
+4.  **Action:** Upload pending documents if flagged by the AI.
 
-## Key Services
+---
 
-### Firebase Services
-- **Authentication**: User registration and login
-- **Firestore**: Real-time data synchronization
-- **Cloud Functions**: Server-side logic
-- **Cloud Messaging**: Push notifications
-- **Storage**: File and media storage
+## 🤝 Contributing
 
-### Security Services
-- **Encryption**: Data encryption for QR codes
-- **QR Generator**: Secure QR code generation and verification
-- **Blockchain**: Mock blockchain verification (for demo)
+We welcome contributions! Please see `CONTRIBUTING.md` for our code of conduct and pull request guidelines.
 
-### Location Services
-- **Geo Location**: GPS tracking and location services
-- **Geo Fencing**: Safety zone detection and monitoring
-- **Safety Zones**: Safety zone management and scoring
+## 📄 License
 
-### AI Services
-- **Chat Bot**: Intelligent assistance and local information
-- **Language Detection**: Automatic language detection
-- **Translation**: Multi-language support and translation
-
-## Safety Features
-
-### Emergency Response
-- One-tap panic button activation
-- Automatic emergency contact notification
-- Real-time location sharing during emergencies
-- Local emergency service numbers (Police: 100, Medical: 108, Fire: 101, Tourist Helpline: 1363)
-
-### Location Safety
-- Real-time safety zone monitoring
-- Color-coded safety indicators (Green: Safe, Yellow: Caution, Red: Restricted)
-- Route safety scoring and recommendations
-- Geo-fence alerts for restricted areas
-
-### Digital Identity
-- Secure QR code generation with blockchain verification
-- 24-hour QR code validity with automatic refresh
-- Encrypted tourist data with verification hash
-- Offline QR code access for areas with poor connectivity
-
-## Accessibility
-
-The app is designed with accessibility in mind:
-- Screen reader compatibility
-- High contrast mode (WCAG AAA compliant)
-- Font scaling up to 200%
-- Voice-over support with descriptive labels
-- One-handed operation optimization
-- Minimum 44pt touch targets
-
-## Privacy & Security
-
-- End-to-end encryption for sensitive data
-- Granular privacy controls
-- GDPR-compliant data management
-- Secure storage using Expo Secure Store
-- Blockchain verification for identity authenticity
-- Data deletion and grievance redressal system
-
-## Development Scripts
-
-```bash
-npm start          # Start Expo development server
-npm run android    # Run on Android emulator
-npm run ios        # Run on iOS simulator
-npm run web        # Run on web browser
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support and questions:
-- Email: support@touristsafety.app
-- Emergency Helpline: 1363 (Tourist Helpline India)
-
-## Acknowledgments
-
-- Built for Smart India Hackathon 2025
-- Designed to enhance tourist safety and security
-- Compliant with Indian government safety guidelines
+This project is licensed under the MIT License - see the `LICENSE` file for details.
