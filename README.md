@@ -38,8 +38,7 @@
 
 1.  **Clone the Repository**
     ```bash
-    git clone https://github.com/your-org/samriddhi-mobile.git
-    cd samriddhi-mobile
+   
     ```
 
 2.  **Install Dependencies**
